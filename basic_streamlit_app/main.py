@@ -1,13 +1,19 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 # Load the Video Game Sales dataset from data folder.
-df = pd.read_csv("data/vgsales.csv")
+data_folder = Path(__file__).resolve().parent / "data"
+df = pd.read_csv(data_folder / "vgsales.csv")
 
 # Create sidebar navigation for the app.
 st.sidebar.title("Navigation")
 page = st.sidebar.radio("Choose a page:", ["Home", "Console Wars"])
                                             #"Global Gaming Tastes", "隐藏游戏发现"
+
+# Open the planned regional comparison without changing the existing navigation.
+if st.sidebar.checkbox("Explore Global Gaming Tastes"):
+    page = "Global Gaming Tastes"
 
 if page == "Home":
     # Welcome section for the Home page.
@@ -25,7 +31,7 @@ if page == "Home":
 
     st.caption("The dataset contains video game releases and their sales in North America, Europe, Japan, other regions, and worldwide.")
     st.markdown("***")
-    st.image("data/dawit-Fwr4wTBX9RU-unsplash.jpg")
+    st.image(str(data_folder / "dawit-Fwr4wTBX9RU-unsplash.jpg"))
     st.markdown("***")
 
     # Interactive dataset section.
@@ -95,6 +101,73 @@ elif page == "Console Wars":
         st.dataframe(platform_sales)
     else:
         st.write("No sales data is available for this region and year.")
+
+elif page == "Global Gaming Tastes":
+    st.title("🌍 Global Gaming Tastes")
+    st.write("Compare game genres across regions for a release-year range.")
+
+    # Choose a range from the years actually recorded in the dataset.
+    available_years = df["Year"].dropna()
+    year_range = st.slider(
+        "Release year range:",
+        min_value=int(available_years.min()),
+        max_value=int(available_years.max()),
+        value=(int(available_years.min()), int(available_years.max())),
+    )
+    selected_genres = st.multiselect(
+        "Game genres:",
+        options=sorted(df["Genre"].dropna().unique().tolist()),
+        default=sorted(df["Genre"].dropna().unique().tolist()),
+    )
+
+    # Apply both filters to the same records for every regional comparison.
+    taste_data = df[
+        df["Year"].between(year_range[0], year_range[1])
+        & df["Genre"].isin(selected_genres)
+    ]
+    st.caption(
+        "Sales are in millions of units for games released in the selected years."
+    )
+    st.metric("Matching game records", f"{len(taste_data):,}")
+
+    if taste_data.empty:
+        st.info("No matching records. Select a genre or widen the year range.")
+    else:
+        # Keep Global out of the regional comparison to avoid double counting.
+        taste_regions = {
+            "NA_Sales": "North America",
+            "EU_Sales": "Europe",
+            "JP_Sales": "Japan",
+            "Other_Sales": "Other Regions",
+        }
+        genre_sales = (
+            taste_data.groupby("Genre")[list(taste_regions)].sum()
+            .rename(columns=taste_regions)
+        )
+        genre_order = genre_sales.sum(axis=1).sort_values(ascending=False).index
+        genre_sales = genre_sales.loc[genre_order]
+
+        st.subheader("Regional sales side by side")
+        region_columns = st.columns(len(taste_regions))
+        for column, region_name in zip(region_columns, taste_regions.values()):
+            column.metric(region_name, f"{genre_sales[region_name].sum():.2f} million")
+
+        st.subheader("Genre sales by region")
+        st.bar_chart(genre_sales, stack=False)
+        st.caption("Each group shows the same genre across the four regions.")
+        st.dataframe(genre_sales)
+
+        st.subheader("Genre share within each region (%)")
+        region_totals = genre_sales.sum().replace(0, float("nan"))
+        genre_share = genre_sales.div(region_totals, axis="columns").mul(100)
+        st.dataframe(genre_share.round(1))
+        st.caption(
+            "Shares use only the selected genres and release years. "
+            "A blank column means that region has no recorded sales for this selection."
+        )
+
+        st.subheader("Matching game records")
+        st.dataframe(taste_data)
 
 #elif page == "Global Gaming Tastes":
     #st.title("Global Gaming Tastes")

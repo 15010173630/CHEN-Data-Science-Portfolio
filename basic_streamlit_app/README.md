@@ -56,3 +56,15 @@ Sales are recorded in millions of units. Console Wars adds game sales by platfor
 ---
 
 *Built with Python, Streamlit, and pandas as part of my data science portfolio.*
+
+
+## Global Gaming Tastes: new comparison view
+
+Select **Explore Global Gaming Tastes** in the sidebar to open the new page.
+
+- Choose a release-year range and one or more game genres.
+- Compare total sales for North America, Europe, Japan, and Other Regions side by side.
+- View grouped bars and a table of genre sales across the four regions.
+- Compare genre shares within each region and inspect the matching game records.
+
+Both filters apply to all comparisons. Sales are displayed in millions of units; genre shares are percentages within the selected records.
