@@ -13,7 +13,7 @@ I am studying Economics, and this is where I keep the work I do while learning d
 I am especially interested in what a dataset can and cannot tell me. A filter or a chart can make a pattern easier to notice, but it does not answer every question by itself. I want future projects to include more of that reasoning: why I chose a question, what I tried, and where I still have doubts.
 
 
-## Projects and Coursework
+## At a Glance
 
 
 - [Week 2](Week_2/) — Python setup check
@@ -23,6 +23,8 @@ I am especially interested in what a dataset can and cannot tell me. A filter or
 
 
 - [Portfolio Update 3 — Bank Marketing ML Lab](MLStreamlitApp/) — decision tree training with CSV upload and adjustable settings. [Open the deployed app](https://chen-data-science-portfolio-jdkjhvsweo26n6ykrpu3zk.streamlit.app/)
+
+- [Final Project — Customer Segmentation Explorer](MLUnsupervisedApp/) — explore customer spending with k-means, hierarchical clustering, and PCA. [Open the deployed app](https://yujun-customer-segmentation.streamlit.app/)
 
 ## Tools and Skills
 
@@ -37,6 +39,8 @@ I am especially interested in what a dataset can and cannot tell me. A filter or
 
 ## Portfolio Status
 
-The newest project, Bank Marketing ML Lab, is an extension of what we did in class building a decision tree. It runs as an application in Streamlit. You can upload your own CSV, or use the bank marketing dataset, pick your target, and adjust two hyperparameters. The results on the test set include accuracy, recall for each class, and a confusion matrix.
+Bank Marketing ML Lab is an extension of what we did in class building a decision tree. It runs as an application in Streamlit. You can upload your own CSV, or use the bank marketing dataset, pick your target, and adjust two hyperparameters. The results on the test set include accuracy, recall for each class, and a confusion matrix.
 
 This project adds supervised learning and model deployment to my portfolio. The video game app used Python to filter data and create graphs and charts. The tidy data project was about preparing data for analysis. Here I have taken the decision tree steps from class through training and testing, then put them on Streamlit Community Cloud. The public app can be used without setting up Python on a local machine.
+
+The final project builds on the Bank Marketing app by reusing CSV uploads and interactive controls. Instead of predicting a target, it standardizes selected features to explore clusters and uses PCA to reduce dimensions, extending my work from supervised to unsupervised learning.

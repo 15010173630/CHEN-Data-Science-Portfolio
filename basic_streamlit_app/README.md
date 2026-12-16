@@ -4,7 +4,7 @@
   <img src="data/dawit-Fwr4wTBX9RU-unsplash.jpg" alt="Close-up of a video game controller" width="600">
 </p>
 
-## ⚡ At a glance
+## Overview
 
 | 🎮 Game records | 📋 Data columns | 🌍 Sales regions |
 | :---: | :---: | :---: |
@@ -12,27 +12,19 @@
 
 I made this app to explore video game sales without scrolling through thousands of rows. Home narrows the table to one platform; Console Wars asks which platform leads in a selected year and region. Try changing just one choice at a time—the answer might change too.
 
-## ▶️ Run the app
-
-Open the repository in VS Code, then run this command in the VS Code terminal:
-
-```bash
-streamlit run basic_streamlit_app/main.py
-```
-
-## 🕹️ Choose your view
+### 🕹️ Choose your view
 
 | 🔎 Home | 🏆 Console Wars |
 | --- | --- |
 | Browse the full game table, then filter it to one platform. Watch the game count update. | Pick a year and region. See the top ten platforms in a bar chart and ranking table, plus the leader for your selection. |
 
-## 🎯 Try a match-up
+### 🎯 Try a match-up
 
 1. **Start wide:** Open **Home** with **All Platforms** selected.
 2. **Zoom in:** Choose a platform and see which games remain.
 3. **Open Console Wars:** Pick a year, then switch the region without changing the year.
 
-## 🏆 What “winner” means
+### 🏆 What “winner” means
 
 Sales are recorded in millions of units. Console Wars adds game sales by platform for the selected year and region, then shows the ten largest totals. Here, “winner” means the leader in that view, not the best console ever, and not hardware sales.
 
@@ -46,19 +38,19 @@ Sales are recorded in millions of units. Console Wars adds game sales by platfor
 
 </details>
 
-## 🚀 Next levels
+### 🚀 Next levels
 
 - [x] Filter game records by platform.
 - [x] Compare platform sales by year and region.
-- [ ] Add a clearer genre comparison.
-- [ ] Show regions side by side.
+- [x] Add a clearer genre comparison.
+- [x] Show regions side by side.
 
 ---
 
 *Built with Python, Streamlit, and pandas as part of my data science portfolio.*
 
 
-## Global Gaming Tastes: new comparison view
+### Global Gaming Tastes: new comparison view
 
 Select **Explore Global Gaming Tastes** in the sidebar to open the new page.
 
@@ -68,3 +60,23 @@ Select **Explore Global Gaming Tastes** in the sidebar to open the new page.
 - Compare genre shares within each region and inspect the matching game records.
 
 Both filters apply to all comparisons. Sales are displayed in millions of units; genre shares are percentages within the selected records.
+
+## Run locally
+
+Open the repository in VS Code. From its root folder, install the libraries and start the app in the terminal:
+
+```bash
+python -m pip install streamlit pandas
+python -m streamlit run basic_streamlit_app/main.py
+```
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| Streamlit | Page layout, filters, tables, and charts |
+| pandas | Reading and filtering the sales CSV |
+
+## References
+
+- [Video Game Sales on Kaggle](https://www.kaggle.com/datasets/gregorut/videogamesales)

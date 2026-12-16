@@ -1,9 +1,5 @@
 # Bank Marketing ML Lab
 
-
-[Open the app](https://chen-data-science-portfolio-jdkjhvsweo26n6ykrpu3zk.streamlit.app/)
-
-
 ## Overview
 
 I built this app around a single decision tree. First I used the bank CSV. Once that worked, I added a box for uploading another file. You can change the depth and the minimum number of rows in a leaf and see the tree's new predictions below.
@@ -12,14 +8,14 @@ First, try the 45,211 Bank Marketing examples from OpenML by leaving the upload 
 
 The default tree is missing 991 of the 1,058 subscribers in the test data. It is easier for me to understand the number of subscribers it found than accuracy alone. Overall test accuracy is 88.5%. Yes recall is 6.3%, because the tree found 67 subscribers. Both recall scores are above the confusion matrix so you can see which group is being missed as you vary the sliders.
 
-## Try the app
+### Try the app
 
 1. Open the app and try the bank sample, or upload a CSV.
 2. Pick a target. If you uploaded a file, pick the input columns too.
 3. Move either slider and wait for the new results.
 4. Read accuracy, recall by class and the confusion matrix.
 
-## Data preparation and evaluation
+### Data preparation and evaluation
 
 | Step | What the code does |
 | --- | --- |
@@ -35,17 +31,11 @@ The default tree is missing 991 of the 1,058 subscribers in the test data. It is
 | Recall for each class | Correct predictions for that class divided by all actual test rows in that class |
 | Confusion matrix | Actual labels down the left, predictions along the bottom, correct answers on the diagonal |
 
-## Model and controls
+## Deployed app
 
-
-| Slider | Python parameter | Range | Default | Effect |
-| --- | --- | --- | --- | --- |
-| Maximum depth | max_depth | 1–20 | 4 | Limits the number of levels in the tree |
-| Minimum samples per leaf | min_samples_leaf | 1–100 | 20 | Sets the minimum training rows in each final group |
-
+[Open the app](https://chen-data-science-portfolio-jdkjhvsweo26n6ykrpu3zk.streamlit.app/)
 
 ## Run locally
-
 
 Use Python 3.11, the version used for local testing.
 
@@ -89,9 +79,7 @@ python -m streamlit run MLStreamlitApp/app.py
 
 5. Open the local URL printed in the terminal. Keep the data folder next to app.py.
 
-
 ## Libraries
-
 
 | Library | Version | Used for |
 | --- | --- | --- |
@@ -101,19 +89,15 @@ python -m streamlit run MLStreamlitApp/app.py
 | Matplotlib | 3.10.8 | Figure and axes |
 | Seaborn | 0.13.2 | Confusion matrix heatmap |
 
+## Models and controls
+
+| Slider | Python parameter | Range | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Maximum depth | max_depth | 1–20 | 4 | Limits the number of levels in the tree |
+| Minimum samples per leaf | min_samples_leaf | 1–100 | 20 | Sets the minimum training rows in each final group |
 
 
-## References
-
-
-- [Streamlit file uploader documentation](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader)
-- [scikit-learn DecisionTreeClassifier documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
-- [pandas get_dummies documentation](https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html)
-- [OpenML Bank Marketing dataset #1461](https://www.openml.org/search?id=1461&type=data)
-
-
-
-## Additional evaluation and input checks
+### Additional evaluation and input checks
 
 The original decision tree controls, accuracy, recall by class, and confusion matrix are retained. The following features extend that evaluation:
 
@@ -121,3 +105,10 @@ The original decision tree controls, accuracy, recall by class, and confusion ma
 - A comparison table with accuracy and macro precision, recall, and F1. Macro scores give each class equal weight.
 - An additional table showing precision, recall, and F1 for each class. Undefined precision or F1 is displayed as zero.
 - Checks before the 80/20 stratified split: every class needs at least two usable rows, and both split sizes must be large enough to contain all classes. A warning is shown when these conditions are not met.
+
+## References
+
+- [Streamlit file uploader documentation](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader)
+- [scikit-learn DecisionTreeClassifier documentation](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
+- [pandas get_dummies documentation](https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html)
+- [OpenML Bank Marketing dataset #1461](https://www.openml.org/search?id=1461&type=data)
