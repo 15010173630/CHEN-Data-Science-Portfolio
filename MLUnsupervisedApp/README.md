@@ -2,11 +2,11 @@
 
 ## Overview
 
-I built Customer Segmentation Explorer to compare how wholesale customers spend across product categories. The app uses k-means, hierarchical clustering, and PCA. I can use the sample CSV or upload a different file, select numeric features, and change the number of clusters or components.
+In this project k-means clustering and hierarchical clustering are used to uncover segments in the wholesale customer dataset. In the main page of the application you can either load an arbitrary CSV-file or use the wholesale customers data set from OpenML (in the data folder you can find the corresponding CSV-file). By uploading another CSV-file you can use other types of data too! In the OpenML data set there are 440 wholesale customers and in addition to the six features (which are related to spending in different categories) there are two more variables Channel and Region. By default Channel and Region are not included in the analysis. By changing the selected features and the component and cluster sliders you can do exploratory analyses on different subsets of the data.
 
-In my Bank Marketing project, I chose a target and trained a decision tree to predict it. Here, I am looking at differences in the inputs themselves. There is no target column. A cluster is a group of similar observations, not a prediction of a known customer type.
+The app has an interface to allow uploading of a CSV file. Alternatively, users can leave the upload box empty to use the bundled OpenML sample. Before running any of the clustering algorithms, the app shows the first five rows of the data uploaded so as to allow users to check if the correct file has been uploaded. I reused the upload code from my Bank Marketing project.
 
-This version runs locally. I have not deployed it, so there is no public app link yet.
+[Open the deployed app](https://yujun-customer-segmentation.streamlit.app/)
 
 ## Try the app
 
@@ -50,7 +50,7 @@ The OpenML ARFF was converted to CSV locally. Its generic V2–V7 names were res
 | Shared input | Every method uses the same cleaned rows, selected features, sample, and standardization |
 | Evaluation | Silhouette evaluates cluster geometry; there is no supervised accuracy or train/test split |
 
-For an uploaded file, the row limit keeps distance calculations manageable. All the methods use the same prepared rows. Standardization makes the feature scales comparable, but it does not remove outliers. I would inspect unusual observations before deciding that a small group represents a useful customer segment.
+All clustering methods use the same data. Rows with missing (or infinite) selected values are removed before fitting. If there are more than 1,000 non-missing rows, a reproducible random sample of 1,000 rows is taken. Data is standardized before passing it through the clustering algorithm. I’d take a closer look at outliers.
 
 ## Models and controls
 
@@ -63,13 +63,11 @@ For an uploaded file, the row limit keeps distance calculations manageable. All 
 | Hierarchical | linkage | ward (fixed) | Same method as IDS Week 12_2 |
 | PCA | n_components | 2 | Number retained, from 1 to min(rows, features) |
 
-I adjust k-means with the cluster slider and then read the elbow and silhouette plots. Inertia measures squared distances from observations to their assigned centers. Adding clusters usually lowers it, so choosing the lowest value alone would favor a larger k. I look for diminishing improvements and compare them with silhouette scores, group sizes, and feature averages.
+choose the number of clusters: when increasing the number of clusters, the inertia (sum of squared distances of data points to their centroid) generally decreases; however, having a small inertia does not necessarily mean that this is the best number of clusters (study behaviour of the inertia when increasing the number of clusters, as well as examine the silhouette coefficients, sizes of the clusters, means of features… having clusters with high silhouette does not mean that customers within that cluster will respond equally to certain marketing campaigns)
 
-The hierarchical method uses Ward linkage, following the class example. Its slider changes the number of groups. The dendrogram shows how groups merge; only the final 25 leaves are displayed so the labels remain readable. It still uses all analyzed rows. The branch colors do not show the selected k.
+Hierarchical clustering uses the Ward’s linkage method and the number of clusters is determined by a slider. Although we are only showing the final 25 leaves in the dendrogram all observations are used. Again the colours on the branches do not correspond to k. For completeness I also show a PCA with 2 components, cluster sizes and means of original values for each cluster.
 
-Both clustering pages include a two-dimensional PCA view and tables of group sizes and original-unit feature means. The clustering models use every selected feature, while the picture shows only two directions. Some differences may therefore be hidden.
-
-On the PCA page, I select the number of components to retain. The cumulative explained-variance curve shows how much input variation those components preserve. I use the component-weight table to see which original features contribute to each direction. The entries in `pca.components_` are component coefficients, not feature-component correlations.
+After deciding on the number of PCs I wanted to keep, I was shown a table with the coefficients of the individual features, and a cumulative explained variance plot, which I used to help decide on the number of PCs to keep. The coefficients (stored in pca.components_) give the contribution of each of the original features to the corresponding principal component (note: not a correlation matrix!).
 
 ## Run locally
 
@@ -98,7 +96,7 @@ Open the local URL printed in the terminal. To run from the project folder inste
 
 ## Course-code connections
 
-I kept the app in one Python file, with numbered steps and direct Matplotlib calls. The upload section follows my Bank ML code: use the CSV in the data folder when the upload box is empty, otherwise read the uploaded file. I changed the sample path and source link.
+Some good things to explore further after running the two clustering jobs: variability in the size of the resulting groups and possibly validation of how representative the discovered segments were by trying clustering on another dataset. Overall, fun project! Learned a lot about scikit-learn and Matplotlib… passing all 16 checks!
 
 | Familiar material | Where it appears here |
 | --- | --- |
@@ -108,13 +106,11 @@ I kept the app in one Python file, with numbered steps and direct Matplotlib cal
 | IDS Week 12_1 in-class and final-review templates | KMeans.fit_predict, inertia_, silhouette_score, for-loop over k, PCA display |
 | IDS Week 12_2 in-class and final-review templates | scipy linkage/dendrogram and AgglomerativeClustering.fit_predict |
 
-I referred to the PCA and clustering sections of `IDS_期末代码填空复习.docx`, the Week 11_2 FINAL notebook, and the local Week 12 in-class notebooks. The scaling and model calls follow those examples. I added input checks, the row limit, and the group summary tables. Standardization stays on and hierarchical linkage stays fixed to Ward to keep the script simple.
-
-I did not reuse the classroom comparison of raw cluster IDs with classification labels. Cluster numbers are arbitrary, so that calculation would not give a useful accuracy measure here.
-
 ## Project status
 
-The local example is ready to explore, but publishing is still a separate step. I also need to add the deployed link and complete the wider portfolio and GitHub profile updates before submitting the final assignment. The optional extras require spoken videos; adding features to the app alone does not meet those video requirements.
+The app is deployed on [Streamlit Community Cloud](https://yujun-customer-segmentation.streamlit.app/) from this repository's main branch, using `MLUnsupervisedApp/app.py` and Python 3.11. The sample loaded successfully, and the three methods and PCA component control were checked in the browser on December 16, 2026.
+
+The wider portfolio and GitHub profile updates remain separate parts of the assignment. The optional extras require spoken videos.
 
 ## Local validation
 
